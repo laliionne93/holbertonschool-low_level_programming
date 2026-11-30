@@ -2,8 +2,8 @@
 #include <stdlib.h>
 
 /**
- * main - two numbers
- * @argc:number arguments
+ * main - adds positive numbers
+ * @argc: number arguments
  * @argv: array arguments
  *
  * Return: 0 success.
@@ -20,8 +20,8 @@ if (argv[i][j] < '0' || argv[i][j] > '9')
 printf("Error:\n");
 return (1);
 }
-sum += atoi(argv[i]);
 }
+sum += atoi(argv[i]);
 }
 printf("%d\n", sum);
 return (0);
