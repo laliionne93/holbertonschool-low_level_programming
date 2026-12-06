@@ -1,72 +1,37 @@
 #include <stdio.h>
-#include <stdlib.h>
 
-typedef struct Person
+static void dump_frame(const char *label, int depth)
 {
-    char *name;
-    int age;
-} Person;
+    int local_int = 100 + depth;
+    char local_buf[16];
+    int *p_local = &local_int;
 
-static Person *person_new(const char *name, int age)
-{
-    size_t i = 0;
-    size_t len = 0;
-    Person *p = (Person *)malloc(sizeof(Person));
-    if (!p)
-        return NULL;
+    local_buf[0] = 'A' + (char)depth;
+    local_buf[1] = '\0';
 
-    while (name[len] != '\0')
-        len++;
-
-    p->name = (char *)malloc(len + 1);
-    if (!p->name)
-    {
-        free(p);
-        return NULL;
-    }
-
-    for (i = 0; i < len; i++)
-        p->name[i] = name[i];
-    p->name[len] = '\0';
-
-    p->age = age;
-    return p;
+    printf("[%s] depth=%d\n", label, depth);
+    printf("  &local_int=%p  p_local=%p  local_int=%d\n",
+           (void *)&local_int, (void *)p_local, local_int);
+    printf("  local_buf=%p  local_buf[0]=%c\n",
+           (void *)local_buf, local_buf[0]);
 }
 
-static void person_free_partial(Person *p)
+static void walk_stack(int depth, int max_depth)
 {
-    if (!p)
-        return;
+    int marker = depth * 10;
+    dump_frame("enter", depth);
+    printf("  &marker=%p  marker=%d\n", (void *)&marker, marker);
 
-    free(p);
+    if (depth < max_depth)
+        walk_stack(depth + 1, max_depth);
+
+    dump_frame("exit", depth);
+    printf("  &marker=%p  marker=%d\n", (void *)&marker, marker);
 }
 
 int main(void)
 {
-    Person *alice = NULL;
-    Person *bob = NULL;
-
-    printf("heap_example: allocations and a deliberate leak\n");
-
-    alice = person_new("Alice", 30);
-    bob = person_new("Bob", 41);
-
-    if (!alice || !bob)
-    {
-        if (alice)
-            person_free_partial(alice);
-        if (bob)
-            person_free_partial(bob);
-        return 1;
-    }
-
-    printf("  alice=%p name=%p age=%d\n", (void *)alice, (void *)alice->name, alice->age);
-    printf("  bob=%p name=%p age=%d\n", (void *)bob, (void *)bob->name, bob->age);
-
-    free(bob->name);
-    free(bob);
-
-    person_free_partial(alice);
-
+    printf("stack_example: recursion and stack frames\n");
+    walk_stack(0, 3);
     return 0;
 }

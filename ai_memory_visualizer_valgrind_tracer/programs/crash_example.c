@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static int *make_numbers(int n)
+static int *allocate_numbers(int n)
 {
-    int i = 0;
     int *arr = NULL;
+    int i = 0;
 
     if (n <= 0)
         return NULL;
@@ -14,35 +14,25 @@ static int *make_numbers(int n)
         return NULL;
 
     for (i = 0; i < n; i++)
-        arr[i] = i * 11;
+        arr[i] = (i + 1) * 7;
 
     return arr;
 }
 
 int main(void)
 {
-    int *a = NULL;
-    int *b = NULL;
-    int n = 5;
+    int *nums = NULL;
+    int n = 0;
 
-    printf("aliasing_example: aliasing and use-after-free (Valgrind should report it)\n");
+    printf("crash_example: deterministic NULL dereference (segmentation fault)\n");
+    printf("  requesting n=%d\n", n);
 
-    a = make_numbers(n);
-    if (!a)
-        return 1;
+    nums = allocate_numbers(n);
 
-    b = a;
+    nums[0] = 42;
 
-    printf("  a=%p b=%p a[2]=%d b[2]=%d\n", (void *)a, (void *)b, a[2], b[2]);
+    printf("  nums[0]=%d\n", nums[0]);
 
-    free(a);
-
-    printf("  after free(a): b=%p (dangling)\n", (void *)b);
-
-    printf("  reading b[2]=%d\n", b[2]);
-
-    b[3] = 1234;
-    printf("  wrote b[3]=%d\n", b[3]);
-
+    free(nums);
     return 0;
 }
