@@ -10,7 +10,7 @@ Il manque un test if (nums == NULL) dans main avant d'utiliser nums[0].
 
 ## Programme : heap_example 
 
-Valgrind indique 5 allocations pour 4 libérations : un bloc n'est jamais libéré.
+Valgrind indique 5 allocations pour 4 libérations : un bloc de 6 octets n'est jamais libéré.
 ## Programme : aliasing_example
 
 a et b pointent vers le même bloc de 20 octets, alloué dans make_numbers
