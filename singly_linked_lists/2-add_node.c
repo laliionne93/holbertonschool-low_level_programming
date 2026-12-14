@@ -4,10 +4,10 @@
 
 /**
  * add_node - adds a node at the start of a list
- * @head: pointer to the first node 
- * @str: the string to copy
- *                                                                                                
- * Return : The new node, or NULL.
+ * @head: double pointer to the first node
+ * @str: the string to duplicate in the new node
+ *                                      
+ * Return : The new node, or NULL if it failed
  */
 list_t *add_node(list_t **head, const char *str)
 {
