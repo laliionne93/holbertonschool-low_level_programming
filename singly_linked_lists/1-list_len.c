@@ -5,7 +5,7 @@
  * List_len - returns the number of the elements
  * @h: pointer of the lists
  *
- * Return: 0
+ * Return: number of elements
  */
 size_t list_len(const list_t *h)
 {
