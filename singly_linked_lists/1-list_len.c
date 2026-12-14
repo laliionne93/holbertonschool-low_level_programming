@@ -2,7 +2,7 @@
 #include "lists.h"
 
 /**
- * List_len - returns the number of the elements
+ * List_len- returns the number of the elements
  * @h: pointer of the lists
  *
  * Return: number of elements
